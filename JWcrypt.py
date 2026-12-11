@@ -8,6 +8,7 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 import signal
+from termcolor import colored
 
 BANNER = r"""
      ██╗██╗    ██╗██████╗ ██╗   ██╗██████╗ ████████╗
@@ -16,7 +17,8 @@ BANNER = r"""
 ██   ██║██║███╗██║██╔══██╗  ╚██╔╝  ██╔═══╝    ██║   
 ╚█████╔╝╚███╔███╔╝██║  ██║   ██║   ██║        ██║   
  ╚════╝  ╚══╝╚══╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝        ╚═╝   
-        [ JWT Brute-Force Toolkit ]  v1.0
+        [ JWT Brute-Force Toolkit ]  v2.0
+          [   Made By Nitblan   ]
 """
 
 ALGOS = {
@@ -31,7 +33,7 @@ clave_ganadora = [None]
 
 
 def def_handler(sig, frame):
-    print("[!] Saliendo...")
+    print(colored("\n\n[!] Saliendo...", 'red'))
     sys.exit(1)
 
 signal.signal(signal.SIGINT, def_handler)
